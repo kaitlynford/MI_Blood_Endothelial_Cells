@@ -30,6 +30,8 @@ For blood endotheilal cell analysis, we retained cells that had more than 600 fe
 
 As cells (as compared to clusters) were previously annotated with SingleR, we wanted to assign each cluster a cell-type. To do so, we viewed the proportions of blood endothelial cell-types within each cluster: Arterial, Capillary Arterial, Capillary, Capillary Venous, Venous, Interferon and Angiogenic. First, clusters were assigned to the cell-type where that cell-type had the largest amount of cells. After each cell-type was assigned to 1 cluster, the remaining clusters were assigned to cell-type which assumed the largest proportion.
 
+One caviat to our SingleR annotation was the limited number of cells in our reference. To confirm our annotations, we verified them using an independent list of genes. Feature plots were visualized for each cell-type to confirm accurate identification of each cell-type.
+
 #### Pseudotime analysis with Monocle
 
 

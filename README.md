@@ -10,30 +10,28 @@ This repository contains code necessary to reproduce our scRNA-seq analysis pipe
 
 The data used in this analysis was integrated from three independent studies (Farbehi et al. 2019, Forte et al. 2020 and Tombor et al. 2021). All studies employed a ligation model, where the left anterior descending (LAD) coronary artery was constricted via surgery. Cells were collected at d0 (homeostasis), d1 and d3 (inflammation), d5 and d7 (proliferation), d14 and d28 (maturation). 
 
-Data was downloaded from [].
+Data was downloaded from Array Express and quantified using cell-ranger. Data was merged using Seurat, and qc metrics employed in each paper were applied to each respective study.
 
 ## Analysis
 
-### Subset to retain only endothelial cells
+### Doublet detection
 
-After integrating all of the data, we only wanted to continue with endothelial cells as we are interested in understanding the mechanisms regarding endothelial regeneration following injury. Following which, we ran a standardized Seurat pipeline, using the 'integrated' assay. We identified outliers with 'FindVariableFeatures," then rescaled the data with 'ScaleData' which is recommended by the developers following subsetting. We ran a principal component analysis dimensionality reduction with 'RunPCA,' computed the k.param nearest neighbors with 'FindNeighbors,' identified clustesr of cells by a shared nearest neighbor (SNN) with 'FindClusters' then we used 'RunUMAP.'
+`scDblFinder` was used to detect doublets, and a `dbr` threshold of 0.10 was implemented.
 
-### Then subset to retain only blood endothelial cells
+### Standard Seurat Workflow and Integration
 
-Endothelial cells line blood vessels, but also lymphatic vessels. We are specifically interested in understanding how blood endothelial cells regenerate following MI. To identify which markers were lympatic, we used the following genes: Prox1 and Lyve1. We visualized these genes on a 'FeaturePlot' within the RNA assay. As cluster 10 appeared to be composed of lymphatic endothelial cells, it was excluded from analysis. 
+After removing doublets, we proceeded with a standard Seurat workflow, as follows: `Normalize Data`, `FindVariableFeatures`, `ScaleData`, `RunPCA`, `FindNeighbors`, `FindClusters` and `RunUMAP` with `dims = 1:30`. After visualizing all cells, we used `FeaturePlot` to visualize known endothelial cell markers (both blood and lymphatic): Cdh5, Pecam1, Prox1 and Lyve1. We proceeded with Seurat Clusters where expression in these cell-types was prominent. 
 
-### Blood endothelial cell pipeline
+We then ran through the standard Seurat workflow again to visualize the distribution of blood and lymphatic endothelial cells: `RunPCA`, `FindNeighbors`, `FindClusters` and `RunUMAP` with `dims = 1:30`. We visualized the same markers above (Cdh5, Pecam1, Prox1 and Lyve1), but also realized at this junction that we had a very clear lab effect. In other words, cells collected from the same lab were clustering together. To remove this unwanted effect, we performed integration using sctransform-normalized data.
 
-#### Annotation with SingleR and clustering analysis with Seurat
+### Annotation with SingleR
 
-For blood endotheilal cell analysis, we retained cells that had more than 600 features to ensure we were not included dead or damaged cells in our analysis pipeline. Following which, we extracted the raw counts and annotated cells using a previously published reference from EndoDB and the 'SingleR' function of the SingleR package. After visualizing the data, it appeared that we have lab batch effects. To facilitate accurate comparative analyses, we adapted an integration method used by the Seurat developers. Specifically, we split the object by each cell's original identity (Farbehi, Forte or Tombor), then employed 'SCTransform,' selected 3,000 integration features with 'SelectIntegrationFeatures,' ran 'PrepSCTIntegration' with the features selected in the prior step, ran a PCA dimensionality reduction with 'RunPCA,' found the integration anchors with 'FindIntegrationAnchors.' Note k.anchor = 20 was used to improve alignment as recommended by developers and rpca reduction was used. Lastly, the 'SCT' integration method was used to integrate data before continuing with the standard Seurat pipeline ('RunPCA', 'RunUMAP', 'FindNeighbors' and 'FindClusters' with a resolution = 1.2. 
+Cells were annotated using a reference dataset obtained from [Endotheliomics](https://endotheliomics.shinyapps.io/ec_atlas/). Annotations included the following subtypes: Arterial, Capillary Arterial, Capillary, Capillary Venous, Venous, Interferon, Angiogenic and Lymphatic. After visualizing the annotations, Lymphatic sub-types were removed, as we are interested in better understanding the dynamic resilience of blood endothelial cells. 
 
-As cells (as compared to clusters) were previously annotated with SingleR, we wanted to assign each cluster a cell-type. To do so, we viewed the proportions of blood endothelial cell-types within each cluster: Arterial, Capillary Arterial, Capillary, Capillary Venous, Venous, Interferon and Angiogenic. First, clusters were assigned to the cell-type where that cell-type had the largest amount of cells. After each cell-type was assigned to 1 cluster, the remaining clusters were assigned to cell-type which assumed the largest proportion.
+### Pseudotime Analysis with Monocle
 
-One caviat to our SingleR annotation was the limited number of cells in our reference. To confirm our annotations, we verified them using an independent list of genes. Feature plots were visualized for each cell-type to confirm accurate identification of each cell-type.
+### Differential Expression Analysis
 
-#### Pseudotime analysis with Monocle
-
-
+### Functional Enrichment Analysis
 
 

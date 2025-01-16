@@ -30,11 +30,11 @@ Cells were annotated using a reference dataset obtained from [Endotheliomics](ht
 
 ### Pseudotime Analysis with Monocle
 
-Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). 
+Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). After establishing trajectories, cells were ordered. Angiogenic cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. 
 
 ### Differential Expression Analysis
 
-Differential expression analysis was perfomed using `FindMarkers` from Seurat using the Wilcoxin Rank Sum test. For differential expression analysis, a min.pct of 25% was implemented. Differential expression analysis was performed at the pseudobulk level where all subtypes were combined, and within each unique subtype.
+Differential expression analysis was perfomed using `FindMarkers` from Seurat using the Wilcoxin Rank Sum test. For differential expression analysis, a min.pct of 25% was implemented. Differential expression analysis was performed at the pseudobulk level where all subtypes were combined, and within each unique subtype. All testing compared inflammatory, proliferative and mature timepoints to homeostasis (d0). EnhancedVolcano was used to visualize differentially expressed genes. Relevant intersections were identified by generating a 4-way VennDiagram, as well as PieChart to visualize the dyanmic behavior within each subtype.
 
 ### Functional Enrichment Analysis
 

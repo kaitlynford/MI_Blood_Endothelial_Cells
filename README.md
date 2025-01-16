@@ -30,8 +30,12 @@ Cells were annotated using a reference dataset obtained from [Endotheliomics](ht
 
 ### Pseudotime Analysis with Monocle
 
+Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). 
+
 ### Differential Expression Analysis
+
+Differential expression analysis was perfomed using `FindMarkers` from Seurat using the Wilcoxin Rank Sum test. For differential expression analysis, a min.pct of 25% was implemented. Differential expression analysis was performed at the pseudobulk level where all subtypes were combined, and within each unique subtype.
 
 ### Functional Enrichment Analysis
 
-
+`enrichGO` and `enrichKEGG` from clusterProfiler were implemented for functional enrichment analysis. Given the dynamic trajectory of both cell number and expression within each subtype over time, we analyzed differentially expressed genes days 3, 7, 14 and 28. To appreciate processes that are changing at inflammatory/proliferative, "early" (Days 3 and/or 7 only) and mature, "late" (Days 14 and/or 28 only) timepoints, we also grouped genes accordingly. The background was set to the expressed genes within each subtype or relevant comparison.

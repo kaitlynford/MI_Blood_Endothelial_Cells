@@ -30,7 +30,7 @@ Cells were annotated using a reference dataset obtained from [Endotheliomics](ht
 
 ### Pseudotime Analysis with Monocle
 
-Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). After establishing trajectories, cells were ordered. Angiogenic cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. 
+Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). After establishing trajectories, cells were ordered. To assess maturity, angiogenic cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. To assess the arteriovenous continuum, venous cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial.
 
 ### Differential Expression Analysis
 

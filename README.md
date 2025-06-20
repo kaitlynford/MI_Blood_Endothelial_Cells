@@ -39,3 +39,9 @@ Differential expression analysis was perfomed using `FindMarkers` from Seurat us
 ### Functional Enrichment Analysis
 
 `enrichGO` and `enrichKEGG` from clusterProfiler were implemented for functional enrichment analysis. Given the dynamic trajectory of both cell number and expression within each subtype over time, we analyzed differentially expressed genes days 3, 7, 14 and 28. To appreciate processes that are changing at inflammatory/proliferative, "early" (Days 3 and/or 7 only) and mature, "late" (Days 14 and/or 28 only) timepoints, we also grouped genes accordingly. The background was set to the expressed genes within each subtype or relevant comparison.
+
+### Correlating Pseudotime Values with Expression
+
+### Intercellular Communication Analysis with CellChat
+
+

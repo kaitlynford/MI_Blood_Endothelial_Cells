@@ -46,7 +46,7 @@ Pearson correlation values were calculated for pseudotime values and expression,
 
 ### Intercellular Communication Analysis with CellChat
 
-CellChat was used to explore cell-cell communication between blood endothelial cells, fibroblasts, lymphatic endothelial cells, mural cells, lymphoid cells and myeloid cells across three timepoints: d0 (homeostasis), d3 and d7 (early) and d14 and d28 (late). 
+CellChat was used to explore cell-cell communication between blood endothelial cells, fibroblasts, lymphatic endothelial cells, mural cells, lymphoid cells and myeloid cells across three timepoints: d0 (homeostasis), d3 and d7 (early) and d14 and d28 (late). This is a [helpful tutorial](https://htmlpreview.github.io/?https://github.com/jinworks/CellChat/blob/master/tutorial/Comparison_analysis_of_multiple_datasets.html) for implementing CellChat.
 
 
 

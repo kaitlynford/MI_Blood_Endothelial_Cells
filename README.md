@@ -10,7 +10,7 @@ This repository contains code necessary to reproduce our scRNA-seq analysis pipe
 
 The data used in this analysis was integrated from three independent studies (Farbehi et al. 2019, Forte et al. 2020 and Tombor et al. 2021). All studies employed a ligation model, where the left anterior descending (LAD) coronary artery was constricted via surgery. Cells were collected at d0 (homeostasis), d1 and d3 (inflammation), d5 and d7 (proliferation), d14 and d28 (maturation). 
 
-Data was downloaded from Array Express and quantified using cell-ranger. Data was merged using Seurat, and qc metrics employed in each paper were applied to each respective study.
+Data was downloaded from Array Express and quantified using CellRanger. Data was merged using Seurat, and qc metrics employed in each paper were applied to each respective study.
 
 ## Analysis
 
@@ -28,20 +28,26 @@ We then ran through the standard Seurat workflow again to visualize the distribu
 
 Cells were annotated using a reference dataset obtained from [Endotheliomics](https://endotheliomics.shinyapps.io/ec_atlas/). Annotations included the following subtypes: Arterial, Capillary Arterial, Capillary, Capillary Venous, Venous, Interferon, Angiogenic and Lymphatic. After visualizing the annotations, Lymphatic sub-types were removed, as we are interested in better understanding the dynamic resilience of blood endothelial cells. 
 
-### Pseudotime Analysis with Monocle
-
-Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). After establishing trajectories, cells were ordered. To assess maturity, angiogenic cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. To assess the arteriovenous continuum, venous cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial.
-
 ### Differential Expression Analysis
 
 Differential expression analysis was perfomed using `FindMarkers` from Seurat using the Wilcoxin Rank Sum test. For differential expression analysis, a min.pct of 25% was implemented. Differential expression analysis was performed at the pseudobulk level where all subtypes were combined, and within each unique subtype. All testing compared inflammatory, proliferative and mature timepoints to homeostasis (d0). EnhancedVolcano was used to visualize differentially expressed genes. Relevant intersections were identified by generating a 4-way VennDiagram, as well as PieChart to visualize the dyanmic behavior within each subtype.
 
-### Functional Enrichment Analysis
+### Gene Ontology Analysis
 
-`enrichGO` and `enrichKEGG` from clusterProfiler were implemented for functional enrichment analysis. Given the dynamic trajectory of both cell number and expression within each subtype over time, we analyzed differentially expressed genes days 3, 7, 14 and 28. To appreciate processes that are changing at inflammatory/proliferative, "early" (Days 3 and/or 7 only) and mature, "late" (Days 14 and/or 28 only) timepoints, we also grouped genes accordingly. The background was set to the expressed genes within each subtype or relevant comparison.
+`enrichGO` from clusterProfiler was implemented for functional enrichment analysis. Given most genes could be grouped into two categories: those that are differentially expresed at "early" (Days 3 and/or 7 only) or "late" (Days 14 and/or 28 only) timepoints, we performed functional enrichment on these two subsets. The background was set to the expressed genes within each of these sets.
+
+### Pseudotime Analysis with Monocle
+
+Pseudotime analysis was performed using [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/). After establishing trajectories, cells were ordered. To assess maturity, angiogenic cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. To assess the arteriovenous continuum, venous cells were selected as the root principal points using a helper function detailed in the Monocle3 tutorial. This analysis was repeated after removing clusters with high percentages of angiogenic cells to better explore the arterial-venous continuum.
 
 ### Correlating Pseudotime Values with Expression
 
+Pearson correlation values were calculated for pseudotime values and expression, specifically, the maturation pseudotime with normalized expression and and arteriovenous pseudotime with normalized expression. Moran’s I values were visualized against these correlation continuums using geom_point from ggplot2 (v. 3.5.2) to identify genes associated with the pseudotime continuum and associated with angiogenic, mature, venous and arterial fates. To further identify patterns associated with these fates, maturation and arteriovenous continuums were plotted against each other. 
+
 ### Intercellular Communication Analysis with CellChat
+
+CellChat was used to explore cell-cell communication between blood endothelial cells, fibroblasts, lymphatic endothelial cells, mural cells, lymphoid cells and myeloid cells across three timepoints: d0 (homeostasis), d3 and d7 (early) and d14 and d28 (late). 
+
+
 
 

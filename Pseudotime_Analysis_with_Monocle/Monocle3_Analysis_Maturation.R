@@ -8,10 +8,6 @@
 # infarction dataset may transition from one cell state to another and Monocle will
 # help us to better understand this.
 
-# I have been troubleshooting several aspects of Monocle3 analysis.
-# I am going to write out all of the steps below to "start over," just to make
-# sure I am incorporating all of the necessary steps as my script has gotten quite long.
-
 # Helpful Resources
 # I am still very new to using Monocle. The Trapnell lab has a website that 
 # details each version. It can be accessed here: https://cole-trapnell-lab.github.io/monocle3/docs/introduction/

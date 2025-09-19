@@ -9,14 +9,11 @@ setwd("/data/hps/assoc/private/chavkin_lab/user/kford")
 ##### Load packages #####
 library(Seurat)
 library(readxl)
-# library(SingleR)
+library(SingleR)
 library(tidyverse)
-library(SummarizedExperiment)
 library(reshape2)
-library(batchelor)
 library(SeuratWrappers)
-library(RColorBrewer)
-# library(scDblFinder)
+library(scDblFinder)
 library(glmGamPoi)
 library(scales)
 library(here)
@@ -742,77 +739,6 @@ dev.off()
 
 # write.csv(Blood_Endothelial_Integrated_MS[[]], file = "Endothelial_Integrated_ModuleScores.csv")
 
-#### SingleR Scores Over Time ####
-Arterial_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Arterial")
-Arterial_Table <- Arterial_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Arterial")]
-colnames(Arterial_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Capillary_Arterial_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Capillary_Arterial")
-Capillary_Arterial_Table <- Capillary_Arterial_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Capillary_Arterial")]
-colnames(Capillary_Arterial_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Capillary_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Capillary")
-Capillary_Table <- Capillary_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Capillary")]
-colnames(Capillary_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Capillary_Venous_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Capillary_Venous")
-Capillary_Venous_Table <- Capillary_Venous_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Capillary_Venous")]
-colnames(Capillary_Venous_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Venous_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Venous")
-Venous_Table <- Venous_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Venous")]
-colnames(Venous_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Angiogenic_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Angiogenic")
-Angiogenic_Table <- Angiogenic_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Angiogenic")]
-colnames(Angiogenic_Table) <- c("samples", "SingleR_Labels", "Score")
-
-Interferon_Table <- dplyr::filter(Blood_Endothelial_Integrated_MS[[]], SingleR_Labels == "Interferon")
-Interferon_Table <- Interferon_Table[, c("samples", "SingleR_Labels", "SingleR_Scores_Interferon")]
-colnames(Interferon_Table) <- c("samples", "SingleR_Labels", "Score")
-
-All_Types <- rbind(Angiogenic_Table, Arterial_Table, Capillary_Table, Capillary_Arterial_Table,
-                   Capillary_Venous_Table, Interferon_Table, Venous_Table)
-
-All_Types$SingleR_Labels <- factor(x = All_Types$SingleR_Labels, levels = c("Arterial",  "Capillary_Arterial", "Capillary", "Capillary_Venous", "Venous", "Angiogenic", "Interferon"))
-
-
-BoxPlots_for_Scoring <- All_Types %>%
-  ggplot(aes(x = samples, y = Score, fill = SingleR_Labels, color = SingleR_Labels)) +
-  geom_boxplot(aes(alpha = 0.8)) +
-  scale_color_manual(values = class_colors) +
-  scale_fill_manual(values = class_colors) +
-  # geom_text(colour = "black", size = 2, position = position_stack(vjust = 0.5)) +
-  scale_y_continuous(limits = c(0, 1)) +
-  ylab("SingleR Scores by Assigned Cell Type") +
-  facet_grid(SingleR_Labels ~ ., scales = "free", space = "free") + 
-  xlab("Sample Day") +
-  theme_light() +
-  theme_classic()
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "SingleR_Scoring_by_Day.pdf"), height = 8, width = 10)
-BoxPlots_for_Scoring
-dev.off()
-
-All_Types_Subset <- dplyr::filter(All_Types, samples == "d0" | samples == "d3" | samples == "d7" | samples == "d14" | samples == "d28")
-
-BoxPlots_for_Scoring_Subset <- All_Types_Subset %>%
-  ggplot(aes(x = samples, y = Score, fill = SingleR_Labels, color = SingleR_Labels)) +
-  geom_boxplot(aes(alpha = 0.8)) +
-  scale_color_manual(values = class_colors) +
-  scale_fill_manual(values = class_colors) +
-  # geom_text(colour = "black", size = 2, position = position_stack(vjust = 0.5)) +
-  scale_y_continuous(limits = c(0, 1)) +
-  ylab("SingleR Scores by Assigned Cell Type") +
-  facet_grid(SingleR_Labels ~ ., scales = "free", space = "free") + 
-  xlab("Sample Day") +
-  theme_light() +
-  theme_classic()
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "SingleR_Scoring_by_Day_Subset.pdf"), height = 8, width = 10)
-BoxPlots_for_Scoring_Subset
-dev.off()
-
 #### SingleR_Labels by Day (Sample) ####
 Labels_by_Sample <- table(Blood_Endothelial_Integrated_MS[[]]$SingleR_Labels, Blood_Endothelial_Integrated_MS[[]]$samples)
 Labels_by_Sample
@@ -857,113 +783,6 @@ Labels_by_Sample_Plot
 dev.off()
 
 
-#### Now remove days 1 and 5 for low cells ####
-
-Subset_Labels_by_Sample_df <- dplyr::filter(Labels_by_Sample_df, samples == "d0" | samples == "d3" | samples == "d7" | samples == "d14" | samples == "d28")
-
-Subset_Labels_by_Sample_Plotting <- Subset_Labels_by_Sample_df %>% 
-  group_by(samples, SingleR_Labels) %>% 
-  summarise(count = n()) %>% 
-  mutate(perc = count/sum(count))
-
-Subset_Labels_by_Sample_Plotting$samples <- factor(x = Subset_Labels_by_Sample_Plotting$samples, levels = c("d0", "d3", "d7", "d14", "d28"))
-
-Subset_Labels_by_Sample_Plot <- Subset_Labels_by_Sample_Plotting %>%
-  ggplot(aes(x = samples, y = perc, fill = SingleR_Labels, color = SingleR_Labels, label = signif(perc, digits = 3))) +
-  geom_col(aes(alpha = 0.8)) +
-  scale_color_manual(values = class_colors) +
-  scale_fill_manual(values = class_colors) +
-  geom_text(colour = "black", size = 2, position = position_stack(vjust = 0.5)) +
-  ylab("Frequency of SingleR Labels") +
-  xlab("Time") +
-  # facet_grid(SingleR_Labels ~ ., scales = "fixed", space = "free") + 
-  theme_light() +
-  theme_classic()
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "Labels_by_Sample_Plot_Subset_Stacked.pdf"), height = 8, width = 10)
-Subset_Labels_by_Sample_Plot
-dev.off()
-
-#### Now just showing homomestasis, day 7 and day 28 for presentations ####
-Subset_Labels_by_Sample_df_2 <- dplyr::filter(Labels_by_Sample_df, samples == "d0" | samples == "d7" | samples == "d28")
-
-Subset_Labels_by_Sample_Plotting_2 <- Subset_Labels_by_Sample_df_2 %>% 
-  group_by(samples, SingleR_Labels) %>% 
-  summarise(count = n()) %>% 
-  mutate(perc = count/sum(count))
-
-Subset_Labels_by_Sample_Plotting_2$samples <- factor(x = Subset_Labels_by_Sample_Plotting_2$samples, levels = c("d0", "d3", "d7", "d14", "d28"))
-
-Subset_Labels_by_Sample_Plot_2 <- Subset_Labels_by_Sample_Plotting_2 %>%
-  ggplot(aes(x = samples, y = perc, fill = SingleR_Labels, color = SingleR_Labels, label = signif(perc, digits = 3))) +
-  geom_col(aes(alpha = 0.8)) +
-  scale_color_manual(values = class_colors, guide = 'none') +
-  scale_fill_manual(values = class_colors) +
-  # geom_text(colour = "black", size = 2, position = position_stack(vjust = 0.5)) +
-  ylab("Frequency of SingleR Labels") +
-  xlab("Time") +
-  guides(alpha = 'none') + 
-  # facet_grid(SingleR_Labels ~ ., scales = "fixed", space = "free") + 
-  theme_light() +
-  theme_classic() +
-  theme(axis.text = element_text(size = 16), axis.title = element_text(size = 20), legend.text = element_text(size = 14), legend.title = element_text(size = 16))
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "Labels_by_Sample_Plot_Subset_Stacked_For_Presentation.pdf"), height = 8, width = 10)
-Subset_Labels_by_Sample_Plot_2
-dev.off()
-
-
-Subset_Labels_by_Sample_Plot_Area <- Subset_Labels_by_Sample_Plotting %>%
-  ggplot(aes(x = samples, y = perc, fill = SingleR_Labels, group = SingleR_Labels, color = SingleR_Labels)) +
-  geom_area(position = "stack") +
-  scale_color_manual(values = class_colors) +
-  scale_fill_manual(values = class_colors) +
-  ylab("Cells in SubType (Percentage)") +
-  xlab("Time") +
-  theme_minimal()
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "Labels_by_Sample_Plot_Subset_Area.pdf"), height = 8, width = 10)
-Subset_Labels_by_Sample_Plot_Area
-dev.off()
-
-##### Plot fold changes relative to d0 #####
-Angiogenic_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Angiogenic")
-Venous_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Venous")
-Capillary_Venous_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Capillary_Venous")
-Capillary_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Capillary")
-Capillary_Arterial_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Capillary_Arterial")
-Arterial_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Arterial")
-Interferon_Plotting <- dplyr::filter(Subset_Labels_by_Sample_Plotting, SingleR_Labels == "Interferon")
-
-Angiogenic_Fold_Changes <- Angiogenic_Plotting$perc / Angiogenic_Plotting[1, ]$perc
-Venous_Fold_Changes <- Venous_Plotting$perc / Venous_Plotting[1, ]$perc
-Capillary_Venous_Fold_Changes <- Capillary_Venous_Plotting$perc / Capillary_Venous_Plotting[1, ]$perc
-Capillary_Fold_Changes <- Capillary_Plotting$perc / Capillary_Plotting[1, ]$perc
-Capillary_Arterial_Fold_Changes <- Capillary_Arterial_Plotting$perc / Capillary_Arterial_Plotting[1, ]$perc
-Arterial_Fold_Changes <- Arterial_Plotting$perc / Arterial_Plotting[1, ]$perc
-Interferon_Fold_Changes <- Interferon_Plotting$perc / Interferon_Plotting[1, ]$perc
-
-Subset_Labels_by_Sample_Plotting <- dplyr::arrange(Subset_Labels_by_Sample_Plotting, SingleR_Labels)
-Subset_Labels_by_Sample_Plotting$fold_changes <- c(Angiogenic_Fold_Changes, Venous_Fold_Changes,
-                                                   Capillary_Venous_Fold_Changes, Capillary_Fold_Changes,
-                                                   Capillary_Arterial_Fold_Changes, Arterial_Fold_Changes,
-                                                   Interferon_Fold_Changes)
-
-Fold_Changes_by_Day_Subset_Line_Plot <- Subset_Labels_by_Sample_Plotting %>%
-  ggplot(aes(x = samples, y = fold_changes, fill = SingleR_Labels, group = SingleR_Labels, color = SingleR_Labels)) +
-  geom_line() +
-  geom_point() + 
-  scale_color_manual(values = class_colors) +
-  scale_fill_manual(values = class_colors) +
-  ylab("Fold Change of Percentages Relative to d0") +
-  xlab("Time") +
-  theme_light()
-
-pdf(here("git", "blood_endothelial_project", "figures", "100824", "Fold_Changes_by_Day_Subset_Line_Plot.pdf"), height = 8, width = 10)
-Fold_Changes_by_Day_Subset_Line_Plot
-dev.off()
-
-
 ##### Can also view SingleR Labels by Original identity #####
 table(Blood_Endothelial_Integrated_MS[[]]$SingleR_Labels, Blood_Endothelial_Integrated_MS[[]]$orig.ident)
 #                    Farbehi Forte Tombor
@@ -985,32 +804,4 @@ table(Blood_Endothelial_Integrated_MS[[]]$samples)
 # 4651  181 1392  334 2126 1295 1260 
 
 
-##### Calculate Cell Cycle Data #####
-earlyG1 <- read_excel(path = "git/blood_endothelial_project/controls/cardiac_earlyG1.xlsx")
-lateG1 <- read_excel(path = "git/blood_endothelial_project/controls/cardiac_lateG1.xlsx")
-
-Blood_Endothelial_Integrated_MS <- AddModuleScore(object = Blood_Endothelial_Integrated_MS, 
-                                                            features = c(list(earlyG1), 
-                                                                         list(lateG1)), 
-                                                            assay = "RNA", search = T, name = c("earlyG1", "lateG1"))
-
-Blood_Endothelial_Integrated_MS[[]]
-
-DefaultAssay(Blood_Endothelial_Integrated_MS)
-# [1] "RNA"
-
-EarlyG1_Features <- FeaturePlot(Blood_Endothelial_Integrated_MS, features = "earlyG11") +
-  scale_color_gradientn( colours = c('lightgrey', 'blue'),  limits = c(-0.2, 0.2)) +
-  labs(x = "UMAP1", y = "UMAP2") + ggtitle(label = "", subtitle = "EarlyG1")
-
-LateG1_Features <- FeaturePlot(Blood_Endothelial_Integrated_MS, features = "lateG12") +
-  scale_color_gradientn( colours = c('lightgrey', 'blue'),  limits = c(-0.2, 0.2)) +
-  labs(x = "UMAP1", y = "UMAP2") + ggtitle(label = "", subtitle = "LateG1")
-
-pdf(here("git", "blood_endothelial_project", "figures", "010825", "Early_Late_G1_FeaturePlots.pdf"), height = 4, width = 8)
-EarlyG1_Features + LateG1_Features + patchwork::plot_layout(ncol = 2)
-dev.off()
-
-saveRDS(Blood_Endothelial_Integrated_MS, here("git", "blood_endothelial_project", "heart_failure_RDS_files", "MI_so_Integrated_rm_Lymphatic_with_ModuleScores_Cell_Cycle.rds"))
-write.csv(Blood_Endothelial_Integrated_MS[[]], here("git", "blood_endothelial_project", "MI_Blood_Endothelial_Metadata_SingleR_ModuleScores_Cell_Cycle.csv"))
 

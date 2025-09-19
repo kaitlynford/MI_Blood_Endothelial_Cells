@@ -15,13 +15,6 @@ Fa_so <- CreateSeuratObject(Fa_data, meta.data = sampleidentity, min.cells = 10,
 rm(cellcodes, sampleidentity, samples)
 Fa_so[["percent.mt"]] <- PercentageFeatureSet(Fa_so, pattern = "^mt-")
 Fa_so <- subset(Fa_so, subset = nFeature_RNA > 200 & nFeature_RNA < 4000 & percent.mt < 5) # Filtering from manuscript methods section
-Fa_so <- NormalizeData(Fa_so)
-Fa_so <- FindVariableFeatures(Fa_so, selection.method = "vst", nfeatures = 2000)
-Fa_so <- ScaleData(Fa_so, features = rownames(Fa_so)) # Scale all genes
-Fa_so <- RunPCA(Fa_so)
-Fa_so <- FindNeighbors(Fa_so, dims = 1:20)
-Fa_so <- FindClusters(Fa_so, resolution = 0.5)
-Fa_so <- RunUMAP(Fa_so, dims = 1:20)
 saveRDS(Fa_so, "Fa_so.rds")
 
 # Forte et al. Cell Reports 2020
@@ -37,13 +30,6 @@ Fo_so <- CreateSeuratObject(Fo_data, meta.data = sampleidentity, project = "Fort
 rm(samples, cellcodes, sampleidentity)
 Fo_so[["percent.mt"]] <- PercentageFeatureSet(Fo_so, pattern = "^mt-")
 Fo_so <- subset(Fo_so, subset = nFeature_RNA > 500 & nFeature_RNA < 5000 & percent.mt < 10 & nCount_RNA < 15000) # Filtering from manuscript methods section
-Fo_so <- NormalizeData(Fo_so)
-Fo_so <- FindVariableFeatures(Fo_so, selection.method = "vst", nfeatures = 2000)
-Fo_so <- ScaleData(Fo_so, features = rownames(Fo_so))
-Fo_so <- RunPCA(Fo_so)
-Fo_so <- FindNeighbors(Fo_so, dims = 1:20)
-Fo_so <- FindClusters(Fo_so, resolution = 0.5)
-Fo_so <- RunUMAP(Fo_so, dims = 1:20)
 saveRDS(Fo_so, "Fo_so.rds")
 
 # Tombor et al. Nature Communications 2021
@@ -61,11 +47,5 @@ To_so[["percent.mt"]] <- PercentageFeatureSet(To_so, pattern = "^mt-")
 quantile(To_so$nCount_RNA, probs = c(0.01, 0.95))
 quantile(To_so$nFeature_RNA, probs = c(0.01, 0.95))
 To_so <- subset(To_so, subset = nFeature_RNA > 325 & nFeature_RNA < 2744 & percent.mt < 10 & nCount_RNA > 566 & nCount_RNA < 9933) # Filtering from manuscript methods section
-To_so <- NormalizeData(To_so)
-To_so <- FindVariableFeatures(To_so, selection.method = "vst", nfeatures = 2000)
-To_so <- ScaleData(To_so, features = rownames(To_so))
-To_so <- RunPCA(To_so)
-To_so <- FindNeighbors(To_so, dims = 1:20)
-To_so <- FindClusters(To_so, resolution = 0.5)
-To_so <- RunUMAP(To_so, dims = 1:20)
 saveRDS(To_so, "To_so.rds")
+

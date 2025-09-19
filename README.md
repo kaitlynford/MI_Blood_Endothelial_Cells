@@ -1,7 +1,5 @@
 # Single-cell RNA-sequencing analysis of blood endothelial cells following MI in adult male mice
 
-This repository contains code necessary to reproduce our scRNA-seq analysis pipeline.
-
 ## Authors
 - Katie Ford (Katie.Ford@SeattleChildrens.org)
 - Nick Chavkin (Nicholas.Chavkin@SeattleChildrens.org)

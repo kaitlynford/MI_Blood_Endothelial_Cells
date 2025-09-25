@@ -2,6 +2,7 @@
 
 ## Authors
 - Katie Ford (Katie.Ford@SeattleChildrens.org)
+- Amy Leondardson (aleonardson@hotmail.com)
 - Nick Chavkin (Nicholas.Chavkin@SeattleChildrens.org)
 
 ## Data

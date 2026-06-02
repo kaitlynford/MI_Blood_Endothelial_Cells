@@ -11,9 +11,7 @@ The murine data used in this analysis was integrated from three independent stud
 
 These findings were validated with human scRNA-seq data from three independent studies (Koenig et al. 2022, Rao et al. 2021, Chaffin et al. 2022). Spatial transcriptomics data from human studies was obtained from Kuppe et al. 2022.
 
-## Analysis
-
-Please see details pertaining to murine scRNA-seq analysis below:
+## Murine scRNA-seq Analysis
 
 ### Doublet detection
 
@@ -49,6 +47,11 @@ Pearson correlation values were calculated for pseudotime values and expression,
 
 CellChat was used to explore cell-cell communication between blood endothelial cells, fibroblasts, lymphatic endothelial cells, mural cells, lymphoid cells and myeloid cells across three timepoints: d0 (homeostasis), d3 and d7 (early) and d14 and d28 (late). This is a [helpful tutorial](https://htmlpreview.github.io/?https://github.com/jinworks/CellChat/blob/master/tutorial/Comparison_analysis_of_multiple_datasets.html) for implementing CellChat.
 
+## Human scRNA-seq Analysis
 
+Human cardiac tissue samples of healthy or cardiomyopathy patients were aligned to the GRCh38 reference transcriptome using CellRanger (10x Genomics, v. 7.0.0). Seurat (v. 4) was used to generate Seurat objects with the Read10X and CreateSeuratObject functions. Datasets were integrated using SCTransform with the rpca method. Clusters were annotated based upon expression of known marker genes, and differential expression analysis between healthy and cardiomyopathy conditions (ischemic cardiomyopathy – ICM; dilated cardiomyopathy – DCM; hypertrophic cardiomyopathy – HCM) was performed using NEBULA.
 
+## Human Spatial Transcriptomics Analysis
+
+Raw data was downloaded form Zenodo using the Zen4R (v. 0.10.4) package. QC analysis was performed using Monocle 3. Briefly, filtered_feature_bc_matrix.h5 were loaded into a cell dataset. A minimum of 500 UMI and 300 expressed genes per spot were required. Samples were aligned before dimensional reduction, then clustering was performed with a resolution of 1e-3. After the addition of spatial coordinates, gene set enrichments were performed to find areas with enriched venous, arterial or late upregulated gene expression changes. To further characterize these changes, linear regressions were performed. 
 

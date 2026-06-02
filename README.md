@@ -7,11 +7,13 @@
 
 ## Data
 
-The data used in this analysis was integrated from three independent studies (Farbehi et al. 2019, Forte et al. 2020 and Tombor et al. 2021). All studies employed a ligation model, where the left anterior descending (LAD) coronary artery was constricted via surgery. Cells were collected at d0 (homeostasis), d1, d3, d5, d7, d14 and d28. 
+The murine data used in this analysis was integrated from three independent studies (Farbehi et al. 2019, Forte et al. 2020 and Tombor et al. 2021). All studies employed a ligation model, where the left anterior descending (LAD) coronary artery was constricted via surgery. Cells were collected at d0 (homeostasis), d1, d3, d5, d7, d14 and d28. Data was downloaded from Array Express and quantified using CellRanger. QC metrics employed in each paper were applied to each respective study.
 
-Data was downloaded from Array Express and quantified using CellRanger. QC metrics employed in each paper were applied to each respective study.
+These findings were validated with human scRNA-seq data from three independent studies (Koenig et al. 2022, Rao et al. 2021, Chaffin et al. 2022). Spatial transcriptomics data from human studies was obtained from Kuppe et al. 2022.
 
 ## Analysis
+
+Please see details pertaining to murine scRNA-seq analysis below:
 
 ### Doublet detection
 

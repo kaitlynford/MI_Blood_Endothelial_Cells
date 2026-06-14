@@ -21,30 +21,16 @@
 # Seurat object (unintegrated) with doublets removed and assign cell-types manually
 # based on expression using FeaturePlot and known cell type markers.
 # 
-# From here, I will look and see how large populations are changing over time.
-# By that I mean, fibroblasts, endothelial cells, etc. As a day 28 endothelial
+# From here, I will look and see how large populations are changing over time-- 
+# fibroblasts, endothelial cells, etc. As a day 28 endothelial
 # cell can not theoretically communicate with a day 0 fibroblast, it is important
 # to split by day. I am going to start with day 0, days 3/7 and days 14/28.
-#
-# After this, I will look at endothelial cell subtypes-- I am going to merge my
-# metadata with SingleR annotations to the other annotated metadata.
-# 
-# I am still unsure if I am going to do integration, but it is an option.
-# I definitely now think integration is necessary as CellChat will require 
-# annotations. I am skeptical about integrating at two different parts of the analysis.
-# One just on the endothelial cells and then another time on all of the cell types.
-# What if something we initially chose as an endothelial cell pre-integration is not
-# an endothelial cell when we integrate the entire seurat object?
-
-# To test this, I am going to integrate before selecting endothelial cells. After "reselecting"
-# endothelial cells, I am going to compare the overlap between the two. If there is a 
-# large difference, I am going to need to find an alternative approach.
 
 # Update from v5: remove unspecified cells
 
 #### Preliminaries ####
 ##### Set working directory #####
-setwd("/data/hps/assoc/private/chavkin_lab/user/kford")
+setwd("/path/to/your/working/directory")
 
 # Note 3/25/25: After having to move my package directory, I had to reload a lot of
 # packages. The version of Seurat did not change.

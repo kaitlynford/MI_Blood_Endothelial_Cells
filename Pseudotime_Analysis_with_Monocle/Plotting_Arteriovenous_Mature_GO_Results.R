@@ -9,7 +9,7 @@
 
 #### Preliminaries ####
 ##### Establish the working directory #####
-setwd("~/Desktop/Blood_Endothelial_Project")
+setwd("/path/to/your/working/directory")
 
 ##### Load Packages #####
 library(ggplot2)

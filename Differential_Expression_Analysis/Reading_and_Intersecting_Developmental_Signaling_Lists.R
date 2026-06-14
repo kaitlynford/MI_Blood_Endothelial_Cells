@@ -4,13 +4,11 @@
 
 #### Summary ####
 # We have lists of differentially expressed expressed genes during myocardial remodeling (see 
-# DifferentialExpressionAnalysis_v8.R). Note that these lists include all blood endothelial 
+# DifferentialExpressionAnalysis.R). Note that these lists include all blood endothelial 
 # subtypes and may not capture subtype-specific responses. To see how notch signaling, 
 # canonical Wnt B-catenin signaling, TGF-beta signaling and BMP signaling behaviors 
 # may change during the recovery period, I am going to take the lists of genes associated
-# with these pathways and then view the distributions of fold changes (rotated geom_boxplot).
-
-# 6/10 Update: I will include all genes, not just the significant ones
+# with these pathways and then view the distributions of fold changes.
 
 #### Obtaining files ####
 # I downloaded the GO lists from:
@@ -25,12 +23,10 @@
 # mTOR: https://www.informatics.jax.org/vocab/gene_ontology/GO:0031929
 
 # I downloaded all of the files on 5/13/25 (and 8/4/25 for the last two) to my computer and copied them to Sasquatch.
-# Path on my computer: Z:\MI_so\Files\Signaling_Pathways\Lists
-# Path on Sasquatch: kford/git/blood_endothelial_project/controls/Lists
 
 #### Preliminaries ####
 ##### Set Working Directory #####
-setwd("/data/hps/assoc/private/chavkin_lab/user/kford")
+setwd("/path/to/your/working/directory")
 
 ##### Load Packages #####
 library(here)

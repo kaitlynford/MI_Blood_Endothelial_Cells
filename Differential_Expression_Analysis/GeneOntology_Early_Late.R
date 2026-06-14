@@ -12,7 +12,7 @@
 # This is with the Wilcox DE results, 0.25 filter, no latent variable
 
 ##### Establish the working directory #####
-setwd("/data/hps/assoc/private/chavkin_lab/user/kford")
+setwd("/path/to/your/working/directory")
 
 #### Load Packages ####
 library(clusterProfiler)

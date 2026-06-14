@@ -6,7 +6,7 @@
 # venous residual signatures between the border and control genes.
 
 #### Read packages and set working directory ####
-project_dir <- "/data/hps/assoc/private/chavkin_lab"
+project_dir <- "/path/to/your/working/directory"
 setwd(project_dir)
 
 library(monocle3)

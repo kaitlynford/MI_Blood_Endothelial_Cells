@@ -15,16 +15,13 @@ library("tools")
 
 # For reference, this is the repository for human tissue: https://zenodo.org/records/6580069
 
-# I kept crashing my session, and forgot to set the working directory. I later had to copy them from a different directory.
-setwd("/data/hps/assoc/private/chavkin_lab")
+setwd("/path/to/your/working/directory")
 
 # This function will download packages to your current directory. If you do not increase the timeout parameter, large files will fail.
 download_zenodo("10.5281/zenodo.6580069", timeout = 6000)
 
 # Once this is completed, it will verify the integrity with md5 sum
-# As I copied the files to a different directory (now they are here: chavkin_lab/data/MI_Spatial/Zenodo)
-# I am going do double check that the md5 sums are correct:
-setwd("/data/hps/assoc/private/chavkin_lab/data/MI_Spatial/Zenodo")
+
 md5sum(dir())
 # 10X_Visium_10X001.tar.gz          10X_Visium_10X0017.tar.gz          10X_Visium_10X0018.tar.gz 
 # "2269dfcd63a632d832895e1bbfb4d080" "747bc2c58651a4bf074fbf88c4d9d609" "dbaa32a0a38ef3aec3bd19138b5d339e" 

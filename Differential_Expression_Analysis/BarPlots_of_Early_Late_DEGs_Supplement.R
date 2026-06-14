@@ -3,7 +3,7 @@
 ## 16 September 2025
 
 ###### Establish the working directory ######
-setwd("/data/hps/assoc/private/chavkin_lab/user/kford")
+setwd("/path/to/your/working/directory")
 
 ##### Load Packages #####
 library(ggplot2)

@@ -9,13 +9,10 @@
 # help us to better understand this.
 
 # Helpful Resources
-# I am still very new to using Monocle. The Trapnell lab has a website that 
-# details each version. It can be accessed here: https://cole-trapnell-lab.github.io/monocle3/docs/introduction/
+# Trapnell Lab:  https://cole-trapnell-lab.github.io/monocle3/docs/introduction/
 
 # UC Davis Bioinformatics Core incorporates Monocle 3 into a Seurat workflow in a
 # tutorial linked here: https://ucdavis-bioinformatics-training.github.io/2021-August-Advanced-Topics-in-Single-Cell-RNA-Seq-Trajectory-and-Velocity/data_analysis/monocle_fixed
-
-# See v4 for anything pertaining to cell cycle changes, moved to "old" folder
 
 #### Preliminaries ####
 ##### Load Packages #####
@@ -30,6 +27,9 @@ library(reshape2)
 library(readxl)
 library(RColorBrewer)
 library(scales)
+
+##### Set Working Directory #####
+setwd("/path/to/your/working/directory")
 
 ##### Set color palette #####
 label_colors <- c("Arterial", "Capillary_Arterial", "Capillary", "Capillary_Venous", "Venous", "Angiogenic", "Interferon")

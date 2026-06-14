@@ -24,7 +24,7 @@ library(readxl)
 library(ggpubr)
 
 # Set project directory
-project_dir <- "/data/hps/assoc/private/chavkin_lab"
+project_dir <- "/path/to/your/working/directory"
 setwd(project_dir)
 
 # --------------------------------------------------------------

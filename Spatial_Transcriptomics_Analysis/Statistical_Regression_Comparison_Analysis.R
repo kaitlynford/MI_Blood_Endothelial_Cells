@@ -6,7 +6,7 @@ library(dplyr)
 library(patchwork)
 
 # Set directory
-project_dir <- "/data/hps/assoc/private/chavkin_lab"
+project_dir <- "/path/to/your/working/directory"
 setwd(project_dir)
 
 # Read csv file (added in fibrotic markers in v2)

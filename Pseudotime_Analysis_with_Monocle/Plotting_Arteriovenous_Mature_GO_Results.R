@@ -3,7 +3,7 @@
 # 2 September 2025
 
 #### Summary ####
-# Currently running on my Mac due to Sasquatch outage.
+# Currently running on my Mac due to HPC outage.
 # Important notes: Size of points corresponds to pvalue not the number of genes.
 # Nick selected a subset of pathways he would like to highlight. Sent via email on 9/2.
 

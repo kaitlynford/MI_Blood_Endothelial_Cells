@@ -25,9 +25,7 @@
 
 ## Subset and run one sample and then run all on Sasquatch with a huge session.
 
-# Currently the data is not in the project directory
-# I am going to reference "chavkin_lab" so I can find the data
-project_dir <- "/data/hps/assoc/private/chavkin_lab"
+project_dir <- "/path/to/your/working/directory"
 setwd(project_dir)
 
 # There are differences in position versions based upon the date. 
